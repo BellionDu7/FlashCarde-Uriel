@@ -1,31 +1,279 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="assets/style.css">
-    <title>Flashcard</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flashcards Giratórios</title>
+  <style>
+    /* Reset básico */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #000bac; /* fundo azul */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .flashcard {
+      background-color: transparent;
+      width: 320px;
+      height: 200px;
+      perspective: 1000px; /* necessário para o efeito 3D */
+      cursor: pointer;
+    }
+
+    .flashcard__inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+      border-radius: 12px;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .flashcard.is-flipped .flashcard__inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard__front, .flashcard__back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+      color: #fff;
+    }
+
+    /* Frente - pergunta */
+    .flashcard__front {
+      background: linear-gradient(135deg, #0fbbd1, #0003a8);
+      box-shadow: inset 0 0 50px rgba(255,255,255,0.2);
+    }
+
+    .flashcard__front h3 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      color: #ffeaa7;
+    }
+
+    .flashcard__front p {
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Verso - resposta */
+    .flashcard__back {
+      background: linear-gradient(135deg, #f816a1, #2600ff);
+      color: #2d3436;
+      transform: rotateY(180deg);
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.1);
+    }
+
+    .flashcard__back h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: #d35400;
+    }
+
+    .flashcard__back p {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      font-style: italic;
+    }
+
+    @media(max-width: 700px) {
+      body {
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .flashcard {
+        width: 90vw;
+        height: 180px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <main>
-        <section id="container">
-            <!-- <article class="cartao">
-                <div class="cartao__conteudo">
-                    <h3>Programação</h3>
-                    <div class="cartao__conteudo__pergunta">
-                        <p>O que é JavaScript?</p>
-                    </div>
-                    <div class="cartao__conteudo__resposta">
-                        <p>O JavaScript é uma linguagem de programação</p>
-                    </div>
-                </div>
-            </article> -->
-        </section>
-    </main>
-    <footer>
-        <p>Projeto desenvolvido pela Alura, sem fins lucrativos</p>
-    </footer>
-    <script src="app.js"></script>
-    <script src="perguntas.js"></script>
+
+  <!-- Flashcard 1 -->
+  <div class="flashcard" tabindex="0" Poppins="Flashcard sobre JavaScript">
+    <div class="flashcard__inner">
+      <div class="flashcard__front">
+        <h3>JavaScript</h3>
+        <p>O que é JavaScript?</p>
+      </div>
+      <div class="flashcard__back">
+        <h3>Resposta</h3>
+        <p>Uma linguagem de programação que permite criar páginas web interativas.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flashcard 2 -->
+  <div class="flashcard" tabindex="0" Poppins="Flashcard sobre HTML">
+    <div class="flashcard__inner">
+      <div class="flashcard__front">
+        <h3>HTML</h3>
+        <p>Para que serve o HTML?</p>
+      </div>
+      <div class="flashcard__back">
+        <h3>Resposta</h3>
+        <p>Estruturar o conteúdo e elementos das páginas web.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flashcard 3 -->
+  <div class="flashcard" tabindex="0" Poppins="Flashcard sobre CSS">
+    <div class="flashcard__inner">
+      <div class="flashcard__front">
+        <h3>CSS</h3>
+        <p>O que faz o CSS?</p>
+      </div>
+      <div class="flashcard__back">
+        <h3>Resposta</h3>
+        <p>Estiliza e deixa as páginas web visualmente atraentes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flashcard 4 -->
+  <div class="flashcard" tabindex="0" Poppins="Flashcard sobre DOM">
+    <div class="flashcard__inner">
+      <div class="flashcard__front">
+        <h3>DOM</h3>
+        <p>O que é o DOM?</p>
+      </div>
+      <div class="flashcard__back">
+        <h3>Resposta</h3>
+        <p>DOM (Document Object Model) é uma interface de programação que representa o conteúdo da página como uma árvore de objetos.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flashcard 5 -->
+  <div class="flashcard" tabindex="0" Poppins="Flashcard sobre API">
+    <div class="flashcard__inner">
+      <div class="flashcard__front">
+        <h3>API</h3>
+        <p>O que é uma API?</p>
+      </div>
+      <div class="flashcard__back">
+        <h3>Resposta</h3>
+        <p>API (Interface de Programação de Aplicações) é um conjunto de regras que permite a comunicação entre sistemas diferentes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flashcard 6 -->
+  <div class="flashcard" tabindex="0" Poppins="Flashcard sobre HTTP">
+    <div class="flashcard__inner">
+      <div class="flashcard__front">
+        <h3>HTTP</h3>
+        <p>O que significa HTTP?</p>
+      </div>
+      <div class="flashcard__back">
+        <h3>Resposta</h3>
+        <p>HTTP (Hypertext Transfer Protocol) é o protocolo usado para transferir dados na web.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flashcard 7 -->
+  <div class="flashcard" tabindex="0" Poppins="Flashcard sobre JSON">
+    <div class="flashcard__inner">
+      <div class="flashcard__front">
+        <h3>JSON</h3>
+        <p>O que é JSON?</p>
+      </div>
+      <div class="flashcard__back">
+        <h3>Resposta</h3>
+        <p>JSON (JavaScript Object Notation) é um formato de troca de dados leve, baseado em texto.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flashcard 8 -->
+  <div class="flashcard" tabindex="0" Poppins="Flashcard sobre React">
+    <div class="flashcard__inner">
+      <div class="flashcard__front">
+        <h3>React</h3>
+        <p>O que é React?</p>
+      </div>
+      <div class="flashcard__back">
+        <h3>Resposta</h3>
+        <p>React é uma biblioteca JavaScript para a criação de interfaces de usuário dinâmicas e interativas.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flashcard 9 -->
+  <div class="flashcard" tabindex="0" Poppins="Flashcard sobre Git">
+    <div class="flashcard__inner">
+      <div class="flashcard__front">
+        <h3>Git</h3>
+        <p>O que é Git?</p>
+      </div>
+      <div class="flashcard__back">
+        <h3>Resposta</h3>
+        <p>Git é um sistema de controle de versões distribuído, usado para gerenciar projetos de software.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Projeto desenvolvido por Uriel, sem fins lucrativos
+  </footer>
+
+  <script>
+    // Seleciona todos os flashcards
+    const flashcards = document.querySelectorAll('.flashcard');
+
+    flashcards.forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('is-flipped');
+      });
+
+      // Permitir flip com Enter ou Espaço para acessibilidade
+      card.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.classList.toggle('is-flipped');
+        }
+      });
+    });
+  </script>
+
 </body>
 </html>
